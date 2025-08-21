@@ -251,8 +251,11 @@ export default function TradingCalculator() {
                     <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
                     <span className="text-xs text-gray-400 uppercase">PRICE</span>
                   </div>
-                  <div className="text-lg font-bold text-white">
-                    {yourItems.reduce((sum, item) => sum + (parseInt(item.robuxPrice || "0") || 0), 0)}
+                  <div className="text-lg font-bold text-white" data-testid="your-total-price">
+                    {yourItems.reduce((sum, item) => {
+                      const price = item.robuxPrice ? parseInt(item.robuxPrice) : 0;
+                      return sum + (isNaN(price) ? 0 : price);
+                    }, 0)}
                   </div>
                 </div>
                 
@@ -339,8 +342,11 @@ export default function TradingCalculator() {
                     <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
                     <span className="text-xs text-gray-400 uppercase">PRICE</span>
                   </div>
-                  <div className="text-lg font-bold text-white">
-                    {theirItems.reduce((sum, item) => sum + (parseInt(item.robuxPrice || "0") || 0), 0)}
+                  <div className="text-lg font-bold text-white" data-testid="their-total-price">
+                    {theirItems.reduce((sum, item) => {
+                      const price = item.robuxPrice ? parseInt(item.robuxPrice) : 0;
+                      return sum + (isNaN(price) ? 0 : price);
+                    }, 0)}
                   </div>
                 </div>
                 
@@ -461,7 +467,10 @@ export default function TradingCalculator() {
                     </div>
                     <div className="text-sm text-gray-400 mb-1">Demand: {Math.round(yourAvgDemand)}/10</div>
                     <div className="text-sm text-yellow-400">
-                      Price: {formatValue((yourItems.reduce((sum, item) => sum + (parseInt(item.robuxPrice || "0") || 0), 0) * 1000000).toString())}
+                      Price: {yourItems.reduce((sum, item) => {
+                        const price = item.robuxPrice ? parseInt(item.robuxPrice) : 0;
+                        return sum + (isNaN(price) ? 0 : price);
+                      }, 0)}
                     </div>
                   </div>
 
@@ -478,7 +487,10 @@ export default function TradingCalculator() {
                     </div>
                     <div className="text-sm text-gray-400 mb-1">Demand: {Math.round(theirAvgDemand)}/10</div>
                     <div className="text-sm text-yellow-400">
-                      Price: {formatValue((theirItems.reduce((sum, item) => sum + (parseInt(item.robuxPrice || "0") || 0), 0) * 1000000).toString())}
+                      Price: {theirItems.reduce((sum, item) => {
+                        const price = item.robuxPrice ? parseInt(item.robuxPrice) : 0;
+                        return sum + (isNaN(price) ? 0 : price);
+                      }, 0)}
                     </div>
                   </div>
                 </div>
