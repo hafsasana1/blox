@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blox Fruits Trade Calculator | Modern Trading Platform | Values & Analysis</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="The ultimate Blox Fruits trading calculator and value tracker. Compare trades, analyze trends, and make informed trading decisions with real-time data.">
+    <meta name="keywords" content="blox fruits, trading calculator, fruit values, roblox trading, blox fruits values, trade analyzer">
+    <meta name="author" content="Cosmic Values">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Blox Fruits Trade Calculator | Modern Trading Platform">
+    <meta property="og:description" content="The ultimate Blox Fruits trading calculator with real-time values and trend analysis.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bloxfruitsvalues.com/calculator">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        'dark': {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                            600: '#475569'
+                        },
+                        'gaming': {
+                            purple: '#6366f1',
+                            blue: '#3b82f6',
+                            green: '#10b981',
+                            orange: '#f59e0b',
+                            red: '#ef4444'
+                        }
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px #6366f1, 0 0 10px #6366f1, 0 0 15px #6366f1' },
+                            '100%': { boxShadow: '0 0 10px #6366f1, 0 0 20px #6366f1, 0 0 30px #6366f1' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Blox Fruits Trade Calculator",
+        "description": "Trading calculator and value tracker for Blox Fruits game",
+        "url": "https://bloxfruitsvalues.com/calculator",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any"
+    }
+    </script>
+</head>
+
+<body class="bg-dark-900 text-white font-inter min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-dark-800/90 backdrop-blur-sm border-b border-dark-700 sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <!-- Gaming platform inspired logo -->
+                    <div class="w-10 h-10 bg-gradient-to-br from-gaming-purple to-gaming-blue rounded-lg flex items-center justify-center">
+                        <i class="fas fa-calculator text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-gaming-purple to-gaming-blue bg-clip-text text-transparent">
+                            Cosmic Values
+                        </h1>
+                        <p class="text-xs text-gray-400">Blox Fruits Trading</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#calculator" class="text-gaming-blue font-medium hover:text-gaming-purple transition-colors">
+                        <i class="fas fa-calculator mr-2"></i>Calculator
+                    </a>
+                    <a href="#values" class="text-gray-300 hover:text-gaming-blue transition-colors">
+                        <i class="fas fa-chart-line mr-2"></i>Values
+                    </a>
+                    <a href="#trading" class="text-gray-300 hover:text-gaming-blue transition-colors">
+                        <i class="fas fa-handshake mr-2"></i>Trading
+                    </a>
+                    <a href="#trends" class="text-gray-300 hover:text-gaming-blue transition-colors">
+                        <i class="fas fa-trending-up mr-2"></i>Trends
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-gray-300 hover:text-white">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Calculator -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Page Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gaming-purple via-gaming-blue to-gaming-green bg-clip-text text-transparent mb-4">
+                Blox Fruits Trade Calculator
+            </h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                Compare trades, analyze values, and make informed trading decisions with real-time data and trend analysis.
+            </p>
+        </header>
+
+        <!-- @COMPONENT: TradingCalculator -->
+        <section id="calculator" class="mb-16">
+            <div class="bg-dark-800 rounded-2xl border border-dark-700 overflow-hidden">
+                <!-- Calculator Header -->
+                <div class="bg-gradient-to-r from-gaming-purple/20 to-gaming-blue/20 p-6 border-b border-dark-700">
+                    <h2 class="text-2xl font-bold text-center">
+                        <i class="fas fa-balance-scale mr-3 text-gaming-blue"></i>
+                        Trade Calculator
+                    </h2>
+                    <p class="text-center text-gray-400 mt-2">Compare your offers and get fair trade recommendations</p>
+                </div>
+
+                <div class="p-6">
+                    <!-- Trade Comparison Interface -->
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <!-- Your Offer -->
+                        <div class="space-y-4">
+                            <!-- @STATE: yourItems:array = [] -->
+                            <div class="bg-gaming-green/10 rounded-xl p-6 border border-gaming-green/20">
+                                <h3 class="text-xl font-bold text-gaming-green mb-4 flex items-center">
+                                    <i class="fas fa-user mr-2"></i>
+                                    Your Offer
+                                </h3>
+                                
+                                <!-- Add Item Section -->
+                                <div class="bg-dark-700 rounded-lg p-4 mb-4">
+                                    <div class="flex items-center space-x-3 mb-3">
+                                        <input type="text" placeholder="Search items..." 
+                                               class="flex-1 bg-dark-600 border border-dark-500 rounded-lg px-4 py-2 text-white placeholder-gray-400 focus:border-gaming-blue focus:outline-none"
+                                               data-implementation="Should include autocomplete with item suggestions">
+                                        <button class="bg-gaming-green hover:bg-gaming-green/80 text-white px-4 py-2 rounded-lg transition-colors"
+                                                data-event="click:addItemToYourOffer">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                    <div class="text-sm text-gray-400">
+                                        <i class="fas fa-lightbulb mr-1"></i>
+                                        Type to search fruits, gamepasses, or limiteds
+                                    </div>
+                                </div>
+
+                                <!-- Selected Items Display -->
+                                <div class="space-y-3" data-mock="true">
+                                    <!-- Example selected item -->
+                                    <div class="bg-dark-600 rounded-lg p-3 flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <!-- Dragon fruit image from values data -->
+                                            <img src="https://i.postimg.cc/7LfBxxs8/West-Dragon.png" alt="West Dragon" class="w-12 h-12 rounded-lg">
+                                            <div>
+                                                <h4 class="font-semibold">West Dragon</h4>
+                                                <p class="text-sm text-gray-400">Mythical • Beast</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-mono font-bold text-gaming-green">1.3B</p>
+                                            <button class="text-red-400 hover:text-red-300 text-sm">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Your Offer Summary -->
+                                <div class="mt-4 p-4 bg-dark-700 rounded-lg">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-gray-400">Total Value:</span>
+                                        <span class="font-mono font-bold text-gaming-green text-lg" data-bind="yourOffer.totalValue">1.3B</span>
+                                    </div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-gray-400">Average Demand:</span>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="flex space-x-1">
+                                                <!-- Demand meter -->
+                                                <div class="w-2 h-2 bg-gaming-green rounded-full"></div>
+                                                <div class="w-2 h-2 bg-gaming-green rounded-full"></div>
+                                                <div class="w-2 h-2 bg-gaming-green rounded-full"></div>
+                                                <div class="w-2 h-2 bg-gaming-green rounded-full"></div>
+                                                <div class="w-2 h-2 bg-gaming-green rounded-full"></div>
+                                                <div class="w-2 h-2 bg-gaming-green rounded-full"></div>
+                                                <div class="w-2 h-2 bg-gaming-green rounded-full"></div>
+                                                <div class="w-2 h-2 bg-gaming-green rounded-full"></div>
+                                                <div class="w-2 h-2 bg-gaming-green rounded-full"></div>
+                                                <div class="w-2 h-2 bg-gaming-green rounded-full"></div>
+                                            </div>
+                                            <span class="font-mono text-sm" data-bind="yourOffer.averageDemand">10/10</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Their Offer -->
+                        <div class="space-y-4">
+                            <!-- @STATE: theirItems:array = [] -->
+                            <div class="bg-gaming-red/10 rounded-xl p-6 border border-gaming-red/20">
+                                <h3 class="text-xl font-bold text-gaming-red mb-4 flex items-center">
+                                    <i class="fas fa-users mr-2"></i>
+                                    Their Offer
+                                </h3>
+                                
+                                <!-- Add Item Section -->
+                                <div class="bg-dark-700 rounded-lg p-4 mb-4">
+                                    <div class="flex items-center space-x-3 mb-3">
+                                        <input type="text" placeholder="Search items..." 
+                                               class="flex-1 bg-dark-600 border border-dark-500 rounded-lg px-4 py-2 text-white placeholder-gray-400 focus:border-gaming-blue focus:outline-none">
+                                        <button class="bg-gaming-red hover:bg-gaming-red/80 text-white px-4 py-2 rounded-lg transition-colors">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Empty State -->
+                                <div class="text-center py-8 text-gray-500" data-mock="true">
+                                    <i class="fas fa-inbox text-4xl mb-3 opacity-50"></i>
+                                    <p>No items added yet</p>
+                                    <p class="text-sm">Search and add items to their offer</p>
+                                </div>
+
+                                <!-- Their Offer Summary -->
+                                <div class="mt-4 p-4 bg-dark-700 rounded-lg">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-gray-400">Total Value:</span>
+                                        <span class="font-mono font-bold text-gaming-red text-lg" data-bind="theirOffer.totalValue">0</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-400">Average Demand:</span>
+                                        <span class="font-mono text-sm text-gray-500" data-bind="theirOffer.averageDemand">0/10</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trade Analysis -->
+                    <div class="bg-gradient-to-r from-gaming-purple/10 to-gaming-blue/10 rounded-xl p-6 border border-gaming-purple/20">
+                        <h3 class="text-xl font-bold text-center mb-6 flex items-center justify-center">
+                            <i class="fas fa-chart-line mr-2 text-gaming-blue"></i>
+                            Trade Analysis
+                        </h3>
+
+                        <!-- Comparison Results -->
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <!-- Value Comparison -->
+                            <div class="text-center">
+                                <div class="bg-dark-700 rounded-lg p-4">
+                                    <h4 class="text-sm text-gray-400 mb-2">Value Difference</h4>
+                                    <div class="text-2xl font-mono font-bold text-gaming-green">+1.3B</div>
+                                    <p class="text-xs text-gray-500 mt-1">You're giving more value</p>
+                                </div>
+                            </div>
+
+                            <!-- Fairness Rating -->
+                            <div class="text-center">
+                                <div class="bg-dark-700 rounded-lg p-4">
+                                    <h4 class="text-sm text-gray-400 mb-2">Trade Fairness</h4>
+                                    <div class="text-2xl font-bold text-gaming-orange">L</div>
+                                    <p class="text-xs text-gray-500 mt-1">Loss for you</p>
+                                </div>
+                            </div>
+
+                            <!-- Recommendation -->
+                            <div class="text-center">
+                                <div class="bg-dark-700 rounded-lg p-4">
+                                    <h4 class="text-sm text-gray-400 mb-2">Recommendation</h4>
+                                    <div class="text-2xl font-bold text-gaming-red">
+                                        <i class="fas fa-times-circle"></i>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">Not recommended</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex justify-center space-x-4 mt-6">
+                            <button class="bg-gaming-red hover:bg-gaming-red/80 text-white px-6 py-2 rounded-lg transition-colors"
+                                    data-event="click:resetCalculator">
+                                <i class="fas fa-redo mr-2"></i>
+                                Reset Calculator
+                            </button>
+                            <button class="bg-gaming-blue hover:bg-gaming-blue/80 text-white px-6 py-2 rounded-lg transition-colors"
+                                    data-event="click:shareCalculation">
+                                <i class="fas fa-share mr-2"></i>
+                                Share Trade
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: TradingCalculator -->
+
+        <!-- @COMPONENT: ItemDatabase -->
+        <section id="values" class="mb-16">
+            <div class="bg-dark-800 rounded-2xl border border-dark-700 overflow-hidden">
+                <!-- Database Header -->
+                <div class="bg-gradient-to-r from-gaming-blue/20 to-gaming-green/20 p-6 border-b border-dark-700">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                        <div>
+                            <h2 class="text-2xl font-bold mb-2">
+                                <i class="fas fa-database mr-3 text-gaming-green"></i>
+                                Item Values Database
+                            </h2>
+                            <p class="text-gray-400">Real-time values, trends, and demand ratings for all items</p>
+                        </div>
+                        <div class="mt-4 md:mt-0">
+                            <div class="flex items-center space-x-4 text-sm">
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-3 h-3 bg-gaming-green rounded-full animate-pulse"></span>
+                                    <span class="text-gray-400">Live Data</span>
+                                </div>
+                                <div class="text-gray-500">Last updated: 3 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <!-- Search and Filters -->
+                    <div class="flex flex-col lg:flex-row gap-6 mb-8">
+                        <!-- Search Bar -->
+                        <div class="flex-1">
+                            <div class="relative">
+                                <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" 
+                                       placeholder="Search fruits, gamepasses, limiteds..." 
+                                       class="w-full bg-dark-700 border border-dark-600 rounded-lg pl-12 pr-4 py-3 text-white placeholder-gray-400 focus:border-gaming-blue focus:outline-none"
+                                       data-implementation="Should include real-time search with fuzzy matching">
+                            </div>
+                        </div>
+
+                        <!-- Category Filters -->
+                        <div class="flex items-center space-x-3">
+                            <button class="bg-gaming-blue text-white px-4 py-2 rounded-lg font-medium transition-colors"
+                                    data-event="click:filterByCategory" data-category="all">
+                                All (55)
+                            </button>
+                            <button class="bg-dark-700 hover:bg-gaming-purple/20 text-gray-300 hover:text-white px-4 py-2 rounded-lg transition-colors"
+                                    data-event="click:filterByCategory" data-category="fruits">
+                                Fruits (42)
+                            </button>
+                            <button class="bg-dark-700 hover:bg-gaming-purple/20 text-gray-300 hover:text-white px-4 py-2 rounded-lg transition-colors"
+                                    data-event="click:filterByCategory" data-category="gamepasses">
+                                Gamepasses (9)
+                            </button>
+                            <button class="bg-dark-700 hover:bg-gaming-purple/20 text-gray-300 hover:text-white px-4 py-2 rounded-lg transition-colors"
+                                    data-event="click:filterByCategory" data-category="limiteds">
+                                Limiteds (4)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Filters -->
+                    <div class="bg-dark-700 rounded-lg p-4 mb-6">
+                        <div class="grid md:grid-cols-4 gap-4">
+                            <!-- Rarity Filter -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Rarity</label>
+                                <select class="w-full bg-dark-600 border border-dark-500 rounded-lg px-3 py-2 text-white focus:border-gaming-blue focus:outline-none">
+                                    <option value="">All Rarities</option>
+                                    <option value="mythical">Mythical</option>
+                                    <option value="legendary">Legendary</option>
+                                    <option value="rare">Rare</option>
+                                    <option value="uncommon">Uncommon</option>
+                                    <option value="common">Common</option>
+                                </select>
+                            </div>
+
+                            <!-- Value Range -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Value Range</label>
+                                <select class="w-full bg-dark-600 border border-dark-500 rounded-lg px-3 py-2 text-white focus:border-gaming-blue focus:outline-none">
+                                    <option value="">Any Value</option>
+                                    <option value="1b+">1B+</option>
+                                    <option value="100m-1b">100M - 1B</option>
+                                    <option value="10m-100m">10M - 100M</option>
+                                    <option value="1m-10m">1M - 10M</option>
+                                    <option value="under-1m">Under 1M</option>
+                                </select>
+                            </div>
+
+                            <!-- Trend Filter -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Trend</label>
+                                <select class="w-full bg-dark-600 border border-dark-500 rounded-lg px-3 py-2 text-white focus:border-gaming-blue focus:outline-none">
+                                    <option value="">All Trends</option>
+                                    <option value="overpaid">Overpaid</option>
+                                    <option value="stable">Stable</option>
+                                    <option value="underpaid">Underpaid</option>
+                                    <option value="soon">Soon</option>
+                                </select>
+                            </div>
+
+                            <!-- Sort Options -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Sort By</label>
+                                <select class="w-full bg-dark-600 border border-dark-500 rounded-lg px-3 py-2 text-white focus:border-gaming-blue focus:outline-none">
+                                    <option value="value-desc">Highest Value</option>
+                                    <option value="value-asc">Lowest Value</option>
+                                    <option value="demand-desc">Highest Demand</option>
+                                    <option value="name-asc">Name A-Z</option>
+                                    <option value="updated-desc">Recently Updated</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Items Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        <!-- @MAP: items.map(item => ( -->
+                        
+                        <!-- Mythical Fruits -->
+                        <!-- West Dragon - Highest Value -->
+                        <div class="group bg-gradient-to-br from-purple-900/30 to-purple-800/30 rounded-xl border border-purple-500/30 hover:border-purple-400/50 transition-all duration-300 hover:scale-105 cursor-pointer"
+                             data-event="click:viewItemDetails" data-item="west-dragon">
+                            <div class="p-4">
+                                <!-- Item Header -->
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-xs font-medium">Mythical</span>
+                                        <span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-xs font-medium">🔥🔥🔥</span>
+                                    </div>
+                                    <button class="text-gray-400 hover:text-yellow-400 transition-colors" data-event="click:toggleBookmark">
+                                        <i class="far fa-bookmark"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Item Image -->
+                                <!-- Mystical dragon fruit with purple aura -->
+                                <div class="relative mb-4">
+                                    <img src="https://i.postimg.cc/7LfBxxs8/West-Dragon.png" 
+                                         alt="West Dragon fruit with mystical purple aura" 
+                                         class="w-full h-32 object-cover rounded-lg">
+                                    <div class="absolute inset-0 bg-purple-500/10 rounded-lg group-hover:bg-purple-500/20 transition-colors"></div>
+                                </div>
+
+                                <!-- Item Info -->
+                                <div class="space-y-3">
+                                    <div>
+                                        <h3 class="font-bold text-lg text-white group-hover:text-purple-300 transition-colors">West Dragon</h3>
+                                        <p class="text-sm text-gray-400">Beast Type • Regular/Permanent</p>
+                                    </div>
+
+                                    <!-- Value and Trend -->
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-2xl font-mono font-bold text-gaming-green">1.3B</p>
+                                            <p class="text-xs text-gray-400">Value</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="bg-red-500/20 text-red-300 px-2 py-1 rounded-full text-xs font-medium">
+                                                <i class="fas fa-arrow-up mr-1"></i>Overpaid
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Demand Meter -->
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-sm text-gray-400">Demand</span>
+                                            <span class="text-sm font-mono text-gaming-green">10/10</span>
+                                        </div>
+                                        <div class="flex space-x-1">
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Additional Info -->
+                                    <div class="flex justify-between text-xs text-gray-500">
+                                        <span>Beli: 15M</span>
+                                        <span>Updated: 3d ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- East Dragon -->
+                        <div class="group bg-gradient-to-br from-purple-900/30 to-purple-800/30 rounded-xl border border-purple-500/30 hover:border-purple-400/50 transition-all duration-300 hover:scale-105 cursor-pointer">
+                            <div class="p-4">
+                                <div class="flex items-start justify-between mb-3">
+                                    <span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-xs font-medium">Mythical</span>
+                                    <button class="text-gray-400 hover:text-yellow-400 transition-colors">
+                                        <i class="far fa-bookmark"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Eastern dragon with golden scales -->
+                                <div class="relative mb-4">
+                                    <img src="https://i.postimg.cc/gkzHzzjS/East-Dragon.png" 
+                                         alt="East Dragon fruit with golden scales and eastern design" 
+                                         class="w-full h-32 object-cover rounded-lg">
+                                    <div class="absolute inset-0 bg-purple-500/10 rounded-lg group-hover:bg-purple-500/20 transition-colors"></div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div>
+                                        <h3 class="font-bold text-lg text-white group-hover:text-purple-300 transition-colors">East Dragon</h3>
+                                        <p class="text-sm text-gray-400">Beast Type • Regular/Permanent</p>
+                                    </div>
+
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-2xl font-mono font-bold text-gaming-green">1B</p>
+                                            <p class="text-xs text-gray-400">Value</p>
+                                        </div>
+                                        <span class="bg-red-500/20 text-red-300 px-2 py-1 rounded-full text-xs font-medium">
+                                            <i class="fas fa-arrow-up mr-1"></i>Overpaid
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-sm text-gray-400">Demand</span>
+                                            <span class="text-sm font-mono text-gaming-green">10/10</span>
+                                        </div>
+                                        <div class="flex space-x-1">
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-between text-xs text-gray-500">
+                                        <span>Beli: 15M</span>
+                                        <span>Updated: 3d ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kitsune -->
+                        <div class="group bg-gradient-to-br from-purple-900/30 to-purple-800/30 rounded-xl border border-purple-500/30 hover:border-purple-400/50 transition-all duration-300 hover:scale-105 cursor-pointer">
+                            <div class="p-4">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-xs font-medium">Mythical</span>
+                                        <span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-xs font-medium">🔥🔥</span>
+                                    </div>
+                                    <button class="text-gray-400 hover:text-yellow-400 transition-colors">
+                                        <i class="far fa-bookmark"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Japanese fox spirit with multiple tails -->
+                                <div class="relative mb-4">
+                                    <img src="https://i.postimg.cc/CLxbycr9/Kitsune.png" 
+                                         alt="Kitsune fruit featuring a mystical fox spirit with multiple tails" 
+                                         class="w-full h-32 object-cover rounded-lg">
+                                    <div class="absolute inset-0 bg-purple-500/10 rounded-lg group-hover:bg-purple-500/20 transition-colors"></div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div>
+                                        <h3 class="font-bold text-lg text-white group-hover:text-purple-300 transition-colors">Kitsune</h3>
+                                        <p class="text-sm text-gray-400">Beast Type • Regular/Permanent</p>
+                                    </div>
+
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-2xl font-mono font-bold text-gaming-green">255M</p>
+                                            <p class="text-xs text-gray-400">Value</p>
+                                        </div>
+                                        <span class="bg-red-500/20 text-red-300 px-2 py-1 rounded-full text-xs font-medium">
+                                            <i class="fas fa-arrow-up mr-1"></i>Overpaid
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-sm text-gray-400">Demand</span>
+                                            <span class="text-sm font-mono text-gaming-green">10/10</span>
+                                        </div>
+                                        <div class="flex space-x-1">
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-between text-xs text-gray-500">
+                                        <span>Beli: 8M</span>
+                                        <span>Updated: 3d ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rumble (Legendary with special trend) -->
+                        <div class="group bg-gradient-to-br from-orange-900/30 to-yellow-800/30 rounded-xl border border-orange-500/30 hover:border-orange-400/50 transition-all duration-300 hover:scale-105 cursor-pointer">
+                            <div class="p-4">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="bg-orange-500/20 text-orange-300 px-2 py-1 rounded text-xs font-medium">Legendary</span>
+                                        <span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-xs font-medium">🔥🔥🔥</span>
+                                    </div>
+                                    <button class="text-gray-400 hover:text-yellow-400 transition-colors">
+                                        <i class="far fa-bookmark"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Electric storm with lightning bolts -->
+                                <div class="relative mb-4">
+                                    <img src="https://i.postimg.cc/MHTHLFZD/Rumble.png" 
+                                         alt="Rumble fruit with electric storm and lightning bolts effect" 
+                                         class="w-full h-32 object-cover rounded-lg">
+                                    <div class="absolute inset-0 bg-orange-500/10 rounded-lg group-hover:bg-orange-500/20 transition-colors"></div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div>
+                                        <h3 class="font-bold text-lg text-white group-hover:text-orange-300 transition-colors">Rumble</h3>
+                                        <p class="text-sm text-gray-400">Logia Type • Regular/Permanent</p>
+                                    </div>
+
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-2xl font-mono font-bold text-gaming-green">75M</p>
+                                            <p class="text-xs text-gray-400">Value</p>
+                                        </div>
+                                        <span class="bg-gaming-purple/20 text-gaming-purple px-2 py-1 rounded-full text-xs font-medium animate-pulse">
+                                            <i class="fas fa-clock mr-1"></i>SOON
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-sm text-gray-400">Demand</span>
+                                            <span class="text-sm font-mono text-gaming-green">10/10</span>
+                                        </div>
+                                        <div class="flex space-x-1">
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-between text-xs text-gray-500">
+                                        <span>Beli: 2.1M</span>
+                                        <span>Updated: 3d ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- High-Value Gamepass Example -->
+                        <div class="group bg-gradient-to-br from-gaming-blue/30 to-gaming-purple/30 rounded-xl border border-gaming-blue/30 hover:border-gaming-blue/50 transition-all duration-300 hover:scale-105 cursor-pointer">
+                            <div class="p-4">
+                                <div class="flex items-start justify-between mb-3">
+                                    <span class="bg-gaming-blue/20 text-gaming-blue px-2 py-1 rounded text-xs font-medium">Gamepass</span>
+                                    <button class="text-gray-400 hover:text-yellow-400 transition-colors">
+                                        <i class="far fa-bookmark"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Notification bell icon with premium design -->
+                                <div class="relative mb-4">
+                                    <img src="https://i.postimg.cc/Zqdr70sR/Fruit-Notifer.png" 
+                                         alt="Fruit Notifier gamepass featuring a premium notification bell icon" 
+                                         class="w-full h-32 object-cover rounded-lg">
+                                    <div class="absolute inset-0 bg-gaming-blue/10 rounded-lg group-hover:bg-gaming-blue/20 transition-colors"></div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div>
+                                        <h3 class="font-bold text-lg text-white group-hover:text-gaming-blue transition-colors">Fruit Notifier</h3>
+                                        <p class="text-sm text-gray-400">Premium Gamepass</p>
+                                    </div>
+
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-2xl font-mono font-bold text-gaming-green">1.4B</p>
+                                            <p class="text-xs text-gray-400">Value</p>
+                                        </div>
+                                        <span class="bg-gray-500/20 text-gray-300 px-2 py-1 rounded-full text-xs font-medium">
+                                            <i class="fas fa-minus mr-1"></i>Stable
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-sm text-gray-400">Demand</span>
+                                            <span class="text-sm font-mono text-gaming-green">9/10</span>
+                                        </div>
+                                        <div class="flex space-x-1">
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-gaming-green rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-between text-xs text-gray-500">
+                                        <span>Robux: 2.7K</span>
+                                        <span>Updated: 3d ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Limited Item Example -->
+                        <div class="group bg-gradient-to-br from-red-900/30 to-pink-800/30 rounded-xl border border-red-500/30 hover:border-red-400/50 transition-all duration-300 hover:scale-105 cursor-pointer">
+                            <div class="p-4">
+                                <div class="flex items-start justify-between mb-3">
+                                    <span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-xs font-medium">Limited</span>
+                                    <button class="text-gray-400 hover:text-yellow-400 transition-colors">
+                                        <i class="far fa-bookmark"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Colorful tropical parrot perched on a branch -->
+                                <div class="relative mb-4">
+                                    <img src="https://i.postimg.cc/dt3ZNLLY/Parrot.png" 
+                                         alt="Parrot limited item featuring a colorful tropical parrot" 
+                                         class="w-full h-32 object-cover rounded-lg">
+                                    <div class="absolute inset-0 bg-red-500/10 rounded-lg group-hover:bg-red-500/20 transition-colors"></div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div>
+                                        <h3 class="font-bold text-lg text-white group-hover:text-red-300 transition-colors">Parrot</h3>
+                                        <p class="text-sm text-gray-400">Limited Edition</p>
+                                    </div>
+
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-2xl font-mono font-bold text-gaming-green">315M</p>
+                                            <p class="text-xs text-gray-400">Value</p>
+                                        </div>
+                                        <span class="bg-gaming-orange/20 text-gaming-orange px-2 py-1 rounded-full text-xs font-medium">
+                                            <i class="fas fa-arrow-down mr-1"></i>Underpaid
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-sm text-gray-400">Demand</span>
+                                            <span class="text-sm font-mono text-gaming-red">1/10</span>
+                                        </div>
+                                        <div class="flex space-x-1">
+                                            <div class="flex-1 h-2 bg-gaming-red rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-between text-xs text-gray-500">
+                                        <span>Robux: 499</span>
+                                        <span>Updated: 3d ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Common Fruit Example -->
+                        <div class="group bg-gradient-to-br from-gray-800/30 to-gray-700/30 rounded-xl border border-gray-600/30 hover:border-gray-500/50 transition-all duration-300 hover:scale-105 cursor-pointer">
+                            <div class="p-4">
+                                <div class="flex items-start justify-between mb-3">
+                                    <span class="bg-gray-500/20 text-gray-300 px-2 py-1 rounded text-xs font-medium">Common</span>
+                                    <button class="text-gray-400 hover:text-yellow-400 transition-colors">
+                                        <i class="far fa-bookmark"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Simple spinning mechanical fruit -->
+                                <div class="relative mb-4">
+                                    <img src="https://i.postimg.cc/jj4jSbLc/Spin.png" 
+                                         alt="Spin fruit with simple spinning mechanical design" 
+                                         class="w-full h-32 object-cover rounded-lg">
+                                    <div class="absolute inset-0 bg-gray-500/10 rounded-lg group-hover:bg-gray-500/20 transition-colors"></div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div>
+                                        <h3 class="font-bold text-lg text-white group-hover:text-gray-300 transition-colors">Spin</h3>
+                                        <p class="text-sm text-gray-400">Natural Type • Regular/Permanent</p>
+                                    </div>
+
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-2xl font-mono font-bold text-gray-400">7.5K</p>
+                                            <p class="text-xs text-gray-400">Value</p>
+                                        </div>
+                                        <span class="bg-gray-500/20 text-gray-300 px-2 py-1 rounded-full text-xs font-medium">
+                                            <i class="fas fa-minus mr-1"></i>Stable
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-sm text-gray-400">Demand</span>
+                                            <span class="text-sm font-mono text-gaming-red">1/10</span>
+                                        </div>
+                                        <div class="flex space-x-1">
+                                            <div class="flex-1 h-2 bg-gaming-red rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                            <div class="flex-1 h-2 bg-dark-600 rounded-full"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-between text-xs text-gray-500">
+                                        <span>Beli: 7.5K</span>
+                                        <span>Updated: 3d ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- @END_MAP )) -->
+                    </div>
+
+                    <!-- Load More Button -->
+                    <div class="text-center mt-8">
+                        <button class="bg-gaming-blue hover:bg-gaming-blue/80 text-white px-8 py-3 rounded-lg font-medium transition-colors"
+                                data-event="click:loadMoreItems">
+                            <i class="fas fa-spinner mr-2"></i>
+                            Load More Items
+                        </button>
+                        <p class="text-sm text-gray-400 mt-2">Showing 8 of 55 items</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: ItemDatabase -->
+
+        <!-- @COMPONENT: TrendingSection -->
+        <section id="trends" class="mb-16">
+            <div class="bg-dark-800 rounded-2xl border border-dark-700 overflow-hidden">
+                <div class="bg-gradient-to-r from-gaming-orange/20 to-gaming-red/20 p-6 border-b border-dark-700">
+                    <h2 class="text-2xl font-bold text-center">
+                        <i class="fas fa-fire mr-3 text-gaming-orange"></i>
+                        Trending & Market Analysis
+                    </h2>
+                    <p class="text-center text-gray-400 mt-2">Real-time market trends and value predictions</p>
+                </div>
+
+                <div class="p-6">
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Rising Values -->
+                        <div class="bg-gaming-green/10 rounded-xl p-6 border border-gaming-green/20">
+                            <h3 class="text-lg font-bold text-gaming-green mb-4 flex items-center">
+                                <i class="fas fa-arrow-up mr-2"></i>
+                                Rising Values
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-white">Rumble</span>
+                                    <span class="text-gaming-green font-mono">+25%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-white">Pain</span>
+                                    <span class="text-gaming-green font-mono">+15%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-white">Magma</span>
+                                    <span class="text-gaming-green font-mono">+10%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- High Demand -->
+                        <div class="bg-gaming-blue/10 rounded-xl p-6 border border-gaming-blue/20">
+                            <h3 class="text-lg font-bold text-gaming-blue mb-4 flex items-center">
+                                <i class="fas fa-fire mr-2"></i>
+                                High Demand
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-white">West Dragon</span>
+                                    <span class="text-gaming-blue font-mono">10/10</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-white">East Dragon</span>
+                                    <span class="text-gaming-blue font-mono">10/10</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-white">Portal</span>
+                                    <span class="text-gaming-blue font-mono">10/10</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Market Alerts -->
+                        <div class="bg-gaming-orange/10 rounded-xl p-6 border border-gaming-orange/20">
+                            <h3 class="text-lg font-bold text-gaming-orange mb-4 flex items-center">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>
+                                Market Alerts
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="text-sm">
+                                    <p class="text-white font-medium">Rumble Update Soon</p>
+                                    <p class="text-gray-400">Expect value changes</p>
+                                </div>
+                                <div class="text-sm">
+                                    <p class="text-white font-medium">Dragon Values Volatile</p>
+                                    <p class="text-gray-400">Trade with caution</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: TrendingSection -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-800 border-t border-dark-700 mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-gaming-purple to-gaming-blue rounded-lg flex items-center justify-center">
+                            <i class="fas fa-calculator text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold bg-gradient-to-r from-gaming-purple to-gaming-blue bg-clip-text text-transparent">
+                                Cosmic Values
+                            </h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        The ultimate Blox Fruits trading platform with real-time values and trend analysis.
+                    </p>
+                </div>
+
+                <!-- Pages -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Pages</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-gaming-blue transition-colors">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gaming-blue transition-colors">Trade Calculator</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gaming-blue transition-colors">Values Database</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gaming-blue transition-colors">Trading Platform</a></li>
+                    </ul>
+                </div>
+
+                <!-- Socials -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Community</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-gaming-blue transition-colors flex items-center"><i class="fab fa-discord mr-2"></i>Discord</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gaming-blue transition-colors flex items-center"><i class="fab fa-twitter mr-2"></i>Twitter</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gaming-blue transition-colors flex items-center"><i class="fab fa-youtube mr-2"></i>YouTube</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Legal & Support</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-gaming-blue transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gaming-blue transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gaming-blue transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gaming-blue transition-colors">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-dark-700 pt-8 mt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm">
+                        © 2025 Cosmic Values. All rights reserved.
+                    </p>
+                    <p class="text-gray-500 text-xs mt-2 md:mt-0">
+                        This is a 3rd party website not affiliated with Blox Fruits or Roblox Corporation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            'use strict';
+            
+            // Search functionality
+            const searchInputs = document.querySelectorAll('input[type="text"]');
+            searchInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    // TODO: Implement real-time search with fuzzy matching
+                    console.log('Search query:', this.value);
+                });
+            });
+
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('[data-event*="filterByCategory"]');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active state
+                    filterButtons.forEach(btn => btn.classList.remove('bg-gaming-blue'));
+                    filterButtons.forEach(btn => btn.classList.add('bg-dark-700'));
+                    this.classList.remove('bg-dark-700');
+                    this.classList.add('bg-gaming-blue');
+                    
+                    // TODO: Implement category filtering
+                    console.log('Filter by category:', this.dataset.category);
+                });
+            });
+
+            // Calculator functionality
+            const resetButton = document.querySelector('[data-event="click:resetCalculator"]');
+            if (resetButton) {
+                resetButton.addEventListener('click', function() {
+                    // TODO: Implement calculator reset
+                    console.log('Reset calculator');
+                });
+            }
+
+            // Item detail viewing
+            const itemCards = document.querySelectorAll('[data-event="click:viewItemDetails"]');
+            itemCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // TODO: Implement item detail modal or navigation
+                    console.log('View item details:', this.dataset.item);
+                });
+            });
+
+            // Bookmark functionality
+            const bookmarkButtons = document.querySelectorAll('[data-event="click:toggleBookmark"]');
+            bookmarkButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    // Toggle bookmark icon
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        this.classList.add('text-yellow-400');
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        this.classList.remove('text-yellow-400');
+                    }
+                    
+                    // TODO: Implement bookmark persistence
+                    console.log('Toggle bookmark');
+                });
+            });
+
+            // Smooth scrolling for navigation
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Add loading states and animations
+            const loadMoreButton = document.querySelector('[data-event="click:loadMoreItems"]');
+            if (loadMoreButton) {
+                loadMoreButton.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    icon.classList.add('fa-spin');
+                    
+                    // TODO: Implement actual loading of more items
+                    setTimeout(() => {
+                        icon.classList.remove('fa-spin');
+                        console.log('Load more items');
+                    }, 1000);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
