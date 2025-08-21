@@ -1,4 +1,3 @@
-import Navigation from "@/components/navigation";
 import TradingCalculator from "@/components/trading-calculator";
 import ItemDatabase from "@/components/item-database";
 import TrendingSection from "@/components/trending-section";
@@ -6,9 +5,8 @@ import TrendingSection from "@/components/trending-section";
 export default function Home() {
   return (
     <>
-
-      <div className="bg-dark-900 text-white font-inter min-h-screen">
-        <Navigation />
+      <div className="bg-dark-900 text-white font-inter">
+        
         
         <main className="container mx-auto px-4 py-8">
           {/* Page Header */}
