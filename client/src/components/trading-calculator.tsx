@@ -93,7 +93,7 @@ export default function TradingCalculator() {
 
   return (
     <section id="calculator" className="mb-16">
-      <div className="bg-dark-800 rounded-2xl border border-dark-700 overflow-hidden">
+      <div className="bg-dark-900/50 rounded-2xl border border-dark-700 overflow-hidden backdrop-blur-sm">
         {/* Calculator Header */}
         <div className="bg-gradient-to-r from-gaming-purple/20 to-gaming-blue/20 p-6 border-b border-dark-700">
           <h2 className="text-2xl font-bold text-center">
@@ -103,191 +103,219 @@ export default function TradingCalculator() {
           <p className="text-center text-gray-400 mt-2">Compare your offers and get fair trade recommendations</p>
         </div>
 
-        <div className="p-6">
-          {/* Trade Comparison Interface - Similar to reference layout */}
-          <div className="grid lg:grid-cols-5 gap-6 mb-8">
-            {/* Your Offer - Left Side */}
-            <div className="lg:col-span-2">
-              <div className="bg-gaming-green/10 rounded-xl p-4 border border-gaming-green/20">
-                <h3 className="text-lg font-bold text-gaming-green mb-4 text-center">
-                  You
-                </h3>
-                
-                {/* Your Offer Summary - Top */}
-                <div className="bg-dark-700 rounded-lg p-4 mb-4 text-center">
-                  <div className="text-sm text-gray-400 mb-1">Value</div>
-                  <div className="text-2xl font-bold text-gaming-green" data-testid="your-total-value">
-                    {formatValue(yourTotalValue.toString())}
+        <div className="p-8">
+          {/* Grid Layout - Two Sides */}
+          <div className="grid lg:grid-cols-2 gap-12">
+            
+            {/* You Side - Purple Theme */}
+            <div className="space-y-6">
+              {/* You Header */}
+              <div className="flex items-center justify-center space-x-2">
+                <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                <h3 className="text-xl font-bold text-purple-400">You</h3>
+              </div>
+
+              {/* Stats Row */}
+              <div className="grid grid-cols-3 gap-4">
+                <div className="bg-dark-800 rounded-lg p-3 border border-purple-500/20">
+                  <div className="flex items-center space-x-2 mb-1">
+                    <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                    <span className="text-xs text-gray-400 uppercase">VALUE</span>
                   </div>
-                  <div className="text-sm text-gray-400 mt-2">Demand: {yourAvgDemand.toFixed(1)}/10</div>
+                  <div className="text-lg font-bold text-white" data-testid="your-total-value">
+                    {yourTotalValue.toLocaleString()}
+                  </div>
+                </div>
+                
+                <div className="bg-dark-800 rounded-lg p-3 border border-yellow-500/20">
+                  <div className="flex items-center space-x-2 mb-1">
+                    <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                    <span className="text-xs text-gray-400 uppercase">PRICE</span>
+                  </div>
+                  <div className="text-lg font-bold text-white">
+                    {yourItems.reduce((sum, item) => sum + (parseInt(item.robuxPrice || "0") || 0), 0)}
+                  </div>
+                </div>
+                
+                <div className="bg-dark-800 rounded-lg p-3 border border-green-500/20">
+                  <div className="flex items-center space-x-2 mb-1">
+                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span className="text-xs text-gray-400 uppercase">DEMAND</span>
+                  </div>
+                  <div className="text-lg font-bold text-white">
+                    {Math.round(yourAvgDemand)}/10
+                  </div>
+                </div>
+              </div>
+
+              {/* Item Grid */}
+              <div className="grid grid-cols-4 gap-3">
+                {/* Add Item Slot */}
+                <div className="relative group">
+                  <div className="aspect-square bg-dark-700 border-2 border-dashed border-purple-500/50 rounded-lg flex flex-col items-center justify-center hover:border-purple-400/70 transition-colors cursor-pointer">
+                    <i className="fas fa-plus text-purple-400 text-xl mb-1"></i>
+                    <span className="text-xs text-purple-400">Add Item</span>
+                  </div>
+                  <div className="absolute top-full left-0 w-full mt-2 z-50 hidden group-hover:block">
+                    <SearchInput 
+                      onItemSelect={addItemToYourOffer}
+                      placeholder="Search items..."
+                      testId="search-your-offer"
+                    />
+                  </div>
                 </div>
 
-                {/* Add Item Section */}
-                <div className="mb-4">
-                  <SearchInput 
-                    onItemSelect={addItemToYourOffer}
-                    placeholder="Add Item"
-                    testId="search-your-offer"
-                  />
-                </div>
-
-                {/* Selected Items Display */}
-                <div className="space-y-2 max-h-64 overflow-y-auto">
-                  {yourItems.map((item) => (
-                    <div key={item.id} className="bg-dark-600 rounded-lg p-3 flex items-center justify-between"
-                         data-testid={`your-item-${item.id}`}>
-                      <div className="flex items-center space-x-3">
-                        <img src={item.imageUrl} alt={item.name} className="w-10 h-10 rounded-lg" />
-                        <div className="flex-1 min-w-0">
-                          <h4 className="font-semibold text-sm truncate">{item.name}</h4>
-                          <p className="text-xs text-gray-400">{item.value}</p>
-                        </div>
-                      </div>
-                      <button 
-                        className="text-red-400 hover:text-red-300 text-sm ml-2"
-                        onClick={() => removeItemFromYourOffer(item.id)}
-                        data-testid={`remove-your-item-${item.id}`}
-                      >
-                        <i className="fas fa-times"></i>
-                      </button>
+                {/* Item Slots */}
+                {yourItems.slice(0, 15).map((item, index) => (
+                  <div key={item.id} className="relative group">
+                    <div className="aspect-square bg-dark-700 border border-purple-500/30 rounded-lg p-2 flex flex-col items-center justify-center hover:border-purple-400 transition-colors" data-testid={`your-item-${item.id}`}>
+                      <img src={item.imageUrl} alt={item.name} className="w-12 h-12 object-contain rounded-md mb-1" />
+                      <span className="text-xs text-white text-center truncate w-full">{item.name}</span>
                     </div>
-                  ))}
+                    <button 
+                      className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                      onClick={() => removeItemFromYourOffer(item.id)}
+                      data-testid={`remove-your-item-${item.id}`}
+                    >
+                      <i className="fas fa-times text-xs text-white"></i>
+                    </button>
+                  </div>
+                ))}
 
-                  {yourItems.length === 0 && (
-                    <div className="text-center py-8 text-gray-500">
-                      <p className="text-sm">No items added</p>
-                    </div>
-                  )}
-                </div>
+                {/* Empty Slots */}
+                {Array.from({ length: 15 - yourItems.length }).map((_, index) => (
+                  <div key={`empty-your-${index}`} className="aspect-square bg-dark-700 border border-dark-600 rounded-lg"></div>
+                ))}
               </div>
             </div>
 
-            {/* VS/Comparison Section - Center */}
-            <div className="lg:col-span-1 flex flex-col items-center justify-center">
-              <div className="bg-dark-700 rounded-lg p-4 text-center w-full">
-                <div className="text-4xl font-bold mb-2">
-                  {calculation ? (
-                    <span className={
-                      calculation.fairnessRating === 'w' ? 'text-gaming-green' :
-                      calculation.fairnessRating === 'f' ? 'text-gaming-blue' : 'text-gaming-red'
-                    }>
-                      {calculation.fairnessRating.toUpperCase()}
-                    </span>
-                  ) : (
-                    <span className="text-gray-400">-</span>
-                  )}
-                </div>
-                <div className="text-xs text-gray-400 mb-4">
-                  {calculation ? (
-                    calculation.fairnessRating === 'w' ? 'Win' :
-                    calculation.fairnessRating === 'f' ? 'Fair' : 'Loss'
-                  ) : 'Neutral'}
-                </div>
-                
-                {/* Calculate Button */}
-                <Button 
-                  onClick={calculateTrade}
-                  disabled={calculateTradeMutation.isPending}
-                  data-testid="calculate-trade"
-                  className="w-full mb-2"
-                  size="sm"
-                >
-                  {calculateTradeMutation.isPending ? 'Calculating...' : 'Calculate'}
-                </Button>
-                
-                {/* Reset Button */}
-                <Button 
-                  variant="outline"
-                  size="sm"
-                  onClick={resetCalculator}
-                  data-testid="reset-calculator"
-                  className="w-full"
-                >
-                  Reset
-                </Button>
+            {/* Them Side - Blue/Teal Theme */}
+            <div className="space-y-6">
+              {/* Them Header */}
+              <div className="flex items-center justify-center space-x-2">
+                <div className="w-3 h-3 bg-teal-500 rounded-full"></div>
+                <h3 className="text-xl font-bold text-teal-400">Them</h3>
               </div>
-            </div>
 
-            {/* Their Offer - Right Side */}
-            <div className="lg:col-span-2">
-
-              <div className="bg-gaming-red/10 rounded-xl p-4 border border-gaming-red/20">
-                <h3 className="text-lg font-bold text-gaming-red mb-4 text-center">
-                  Them
-                </h3>
-                
-                {/* Their Offer Summary - Top */}
-                <div className="bg-dark-700 rounded-lg p-4 mb-4 text-center">
-                  <div className="text-sm text-gray-400 mb-1">Value</div>
-                  <div className="text-2xl font-bold text-gaming-red" data-testid="their-total-value">
-                    {formatValue(theirTotalValue.toString())}
+              {/* Stats Row */}
+              <div className="grid grid-cols-3 gap-4">
+                <div className="bg-dark-800 rounded-lg p-3 border border-purple-500/20">
+                  <div className="flex items-center space-x-2 mb-1">
+                    <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                    <span className="text-xs text-gray-400 uppercase">VALUE</span>
                   </div>
-                  <div className="text-sm text-gray-400 mt-2">Demand: {theirAvgDemand.toFixed(1)}/10</div>
+                  <div className="text-lg font-bold text-white" data-testid="their-total-value">
+                    {theirTotalValue.toLocaleString()}
+                  </div>
+                </div>
+                
+                <div className="bg-dark-800 rounded-lg p-3 border border-yellow-500/20">
+                  <div className="flex items-center space-x-2 mb-1">
+                    <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                    <span className="text-xs text-gray-400 uppercase">PRICE</span>
+                  </div>
+                  <div className="text-lg font-bold text-white">
+                    {theirItems.reduce((sum, item) => sum + (parseInt(item.robuxPrice || "0") || 0), 0)}
+                  </div>
+                </div>
+                
+                <div className="bg-dark-800 rounded-lg p-3 border border-green-500/20">
+                  <div className="flex items-center space-x-2 mb-1">
+                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span className="text-xs text-gray-400 uppercase">DEMAND</span>
+                  </div>
+                  <div className="text-lg font-bold text-white">
+                    {Math.round(theirAvgDemand)}/10
+                  </div>
+                </div>
+              </div>
+
+              {/* Item Grid */}
+              <div className="grid grid-cols-4 gap-3">
+                {/* Add Item Slot */}
+                <div className="relative group">
+                  <div className="aspect-square bg-dark-700 border-2 border-dashed border-teal-500/50 rounded-lg flex flex-col items-center justify-center hover:border-teal-400/70 transition-colors cursor-pointer">
+                    <i className="fas fa-plus text-teal-400 text-xl mb-1"></i>
+                    <span className="text-xs text-teal-400">Add Item</span>
+                  </div>
+                  <div className="absolute top-full left-0 w-full mt-2 z-50 hidden group-hover:block">
+                    <SearchInput 
+                      onItemSelect={addItemToTheirOffer}
+                      placeholder="Search items..."
+                      testId="search-their-offer"
+                    />
+                  </div>
                 </div>
 
-                {/* Add Item Section */}
-                <div className="mb-4">
-                  <SearchInput 
-                    onItemSelect={addItemToTheirOffer}
-                    placeholder="Add Item"
-                    testId="search-their-offer"
-                  />
-                </div>
-
-                {/* Selected Items Display */}
-                <div className="space-y-2 max-h-64 overflow-y-auto">
-                  {theirItems.map((item) => (
-                    <div key={item.id} className="bg-dark-600 rounded-lg p-3 flex items-center justify-between"
-                         data-testid={`their-item-${item.id}`}>
-                      <div className="flex items-center space-x-3">
-                        <img src={item.imageUrl} alt={item.name} className="w-10 h-10 rounded-lg" />
-                        <div className="flex-1 min-w-0">
-                          <h4 className="font-semibold text-sm truncate">{item.name}</h4>
-                          <p className="text-xs text-gray-400">{item.value}</p>
-                        </div>
-                      </div>
-                      <button 
-                        className="text-red-400 hover:text-red-300 text-sm ml-2"
-                        onClick={() => removeItemFromTheirOffer(item.id)}
-                        data-testid={`remove-their-item-${item.id}`}
-                      >
-                        <i className="fas fa-times"></i>
-                      </button>
+                {/* Item Slots */}
+                {theirItems.slice(0, 15).map((item, index) => (
+                  <div key={item.id} className="relative group">
+                    <div className="aspect-square bg-dark-700 border border-teal-500/30 rounded-lg p-2 flex flex-col items-center justify-center hover:border-teal-400 transition-colors" data-testid={`their-item-${item.id}`}>
+                      <img src={item.imageUrl} alt={item.name} className="w-12 h-12 object-contain rounded-md mb-1" />
+                      <span className="text-xs text-white text-center truncate w-full">{item.name}</span>
                     </div>
-                  ))}
+                    <button 
+                      className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                      onClick={() => removeItemFromTheirOffer(item.id)}
+                      data-testid={`remove-their-item-${item.id}`}
+                    >
+                      <i className="fas fa-times text-xs text-white"></i>
+                    </button>
+                  </div>
+                ))}
 
-                  {theirItems.length === 0 && (
-                    <div className="text-center py-8 text-gray-500">
-                      <p className="text-sm">No items added</p>
-                    </div>
-                  )}
-                </div>
+                {/* Empty Slots */}
+                {Array.from({ length: 15 - theirItems.length }).map((_, index) => (
+                  <div key={`empty-their-${index}`} className="aspect-square bg-dark-700 border border-dark-600 rounded-lg"></div>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Additional Trade Info - Bottom Section */}
-          {(yourItems.length > 0 || theirItems.length > 0) && (
-            <div className="bg-dark-700 rounded-xl p-4 mt-6">
-              <div className="grid md:grid-cols-3 gap-4 text-center">
-                <div>
-                  <div className="text-sm text-gray-400 mb-1">Your Offer</div>
-                  <div className="text-lg font-mono font-bold text-gaming-green">
-                    {formatValue(yourTotalValue.toString())}
+          {/* Bottom Controls */}
+          <div className="mt-8 flex justify-center space-x-4">
+            <Button 
+              onClick={calculateTrade}
+              disabled={calculateTradeMutation.isPending}
+              data-testid="calculate-trade"
+              className="bg-gradient-to-r from-purple-600 to-teal-600 hover:from-purple-700 hover:to-teal-700"
+            >
+              <i className="fas fa-calculator mr-2"></i>
+              {calculateTradeMutation.isPending ? 'Calculating...' : 'Calculate Trade'}
+            </Button>
+            <Button 
+              variant="outline"
+              onClick={resetCalculator}
+              data-testid="reset-calculator"
+            >
+              <i className="fas fa-redo mr-2"></i>
+              Reset
+            </Button>
+          </div>
+
+          {/* Trade Result */}
+          {calculation && (
+            <div className="mt-6 text-center">
+              <div className="inline-flex items-center space-x-4 bg-dark-800 rounded-lg p-4 border border-dark-600">
+                <div className="text-center">
+                  <div className="text-3xl font-bold mb-1" data-testid="fairness-rating">
+                    <span className={
+                      calculation.fairnessRating === 'w' ? 'text-green-400' :
+                      calculation.fairnessRating === 'f' ? 'text-blue-400' : 'text-red-400'
+                    }>
+                      {calculation.fairnessRating.toUpperCase()}
+                    </span>
                   </div>
-                  <div className="text-xs text-gray-500">Demand: {yourAvgDemand.toFixed(1)}/10</div>
-                </div>
-                
-                <div className="flex items-center justify-center">
-                  <div className="text-2xl font-bold">VS</div>
-                </div>
-                
-                <div>
-                  <div className="text-sm text-gray-400 mb-1">Their Offer</div>
-                  <div className="text-lg font-mono font-bold text-gaming-red">
-                    {formatValue(theirTotalValue.toString())}
+                  <div className="text-sm text-gray-400">
+                    {calculation.fairnessRating === 'w' ? 'Win' :
+                     calculation.fairnessRating === 'f' ? 'Fair' : 'Loss'}
                   </div>
-                  <div className="text-xs text-gray-500">Demand: {theirAvgDemand.toFixed(1)}/10</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-sm text-gray-400 mb-1">Difference</div>
+                  <div className="font-mono font-bold" data-testid="value-difference">
+                    {calculation.valueDifference >= 0 ? '+' : ''}{formatValue(Math.abs(calculation.valueDifference).toString())}
+                  </div>
                 </div>
               </div>
             </div>
