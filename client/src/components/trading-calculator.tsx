@@ -21,6 +21,8 @@ interface TradeCalculation {
 export default function TradingCalculator() {
   const [yourItems, setYourItems] = useState<Item[]>([]);
   const [theirItems, setTheirItems] = useState<Item[]>([]);
+  const [showYourSearch, setShowYourSearch] = useState(false);
+  const [showTheirSearch, setShowTheirSearch] = useState(false);
   const { toast } = useToast();
 
   const calculateTradeMutation = useMutation({
@@ -38,12 +40,14 @@ export default function TradingCalculator() {
   const addItemToYourOffer = (item: Item) => {
     if (!yourItems.find(i => i.id === item.id)) {
       setYourItems([...yourItems, item]);
+      setShowYourSearch(false); // Close search after adding
     }
   };
 
   const addItemToTheirOffer = (item: Item) => {
     if (!theirItems.find(i => i.id === item.id)) {
       setTheirItems([...theirItems, item]);
+      setShowTheirSearch(false); // Close search after adding
     }
   };
 
@@ -58,6 +62,8 @@ export default function TradingCalculator() {
   const resetCalculator = () => {
     setYourItems([]);
     setTheirItems([]);
+    setShowYourSearch(false);
+    setShowTheirSearch(false);
   };
 
   const calculateTrade = () => {
@@ -151,18 +157,33 @@ export default function TradingCalculator() {
               {/* Item Grid */}
               <div className="grid grid-cols-4 gap-3">
                 {/* Add Item Slot */}
-                <div className="relative group">
-                  <div className="aspect-square bg-dark-700 border-2 border-dashed border-purple-500/50 rounded-lg flex flex-col items-center justify-center hover:border-purple-400/70 transition-colors cursor-pointer">
+                <div className="relative">
+                  <button
+                    onClick={() => setShowYourSearch(!showYourSearch)}
+                    className="aspect-square bg-dark-700 border-2 border-dashed border-purple-500/50 rounded-lg flex flex-col items-center justify-center hover:border-purple-400/70 transition-colors cursor-pointer w-full"
+                    data-testid="add-item-your-side"
+                  >
                     <i className="fas fa-plus text-purple-400 text-xl mb-1"></i>
                     <span className="text-xs text-purple-400">Add Item</span>
-                  </div>
-                  <div className="absolute top-full left-0 w-full mt-2 z-50 hidden group-hover:block">
-                    <SearchInput 
-                      onItemSelect={addItemToYourOffer}
-                      placeholder="Search items..."
-                      testId="search-your-offer"
-                    />
-                  </div>
+                  </button>
+                  {showYourSearch && (
+                    <div className="absolute top-full left-0 w-64 mt-2 z-50 bg-dark-800 border border-dark-600 rounded-lg p-3">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm text-gray-400">Add to Your Side</span>
+                        <button 
+                          onClick={() => setShowYourSearch(false)}
+                          className="text-gray-400 hover:text-white"
+                        >
+                          <i className="fas fa-times"></i>
+                        </button>
+                      </div>
+                      <SearchInput 
+                        onItemSelect={addItemToYourOffer}
+                        placeholder="Search items..."
+                        testId="search-your-offer"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 {/* Item Slots */}
@@ -233,18 +254,33 @@ export default function TradingCalculator() {
               {/* Item Grid */}
               <div className="grid grid-cols-4 gap-3">
                 {/* Add Item Slot */}
-                <div className="relative group">
-                  <div className="aspect-square bg-dark-700 border-2 border-dashed border-teal-500/50 rounded-lg flex flex-col items-center justify-center hover:border-teal-400/70 transition-colors cursor-pointer">
+                <div className="relative">
+                  <button
+                    onClick={() => setShowTheirSearch(!showTheirSearch)}
+                    className="aspect-square bg-dark-700 border-2 border-dashed border-teal-500/50 rounded-lg flex flex-col items-center justify-center hover:border-teal-400/70 transition-colors cursor-pointer w-full"
+                    data-testid="add-item-their-side"
+                  >
                     <i className="fas fa-plus text-teal-400 text-xl mb-1"></i>
                     <span className="text-xs text-teal-400">Add Item</span>
-                  </div>
-                  <div className="absolute top-full left-0 w-full mt-2 z-50 hidden group-hover:block">
-                    <SearchInput 
-                      onItemSelect={addItemToTheirOffer}
-                      placeholder="Search items..."
-                      testId="search-their-offer"
-                    />
-                  </div>
+                  </button>
+                  {showTheirSearch && (
+                    <div className="absolute top-full right-0 w-64 mt-2 z-50 bg-dark-800 border border-dark-600 rounded-lg p-3">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm text-gray-400">Add to Their Side</span>
+                        <button 
+                          onClick={() => setShowTheirSearch(false)}
+                          className="text-gray-400 hover:text-white"
+                        >
+                          <i className="fas fa-times"></i>
+                        </button>
+                      </div>
+                      <SearchInput 
+                        onItemSelect={addItemToTheirOffer}
+                        placeholder="Search items..."
+                        testId="search-their-offer"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 {/* Item Slots */}
