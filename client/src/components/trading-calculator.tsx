@@ -424,28 +424,89 @@ export default function TradingCalculator() {
             </Button>
           </div>
 
-          {/* Trade Result */}
+          {/* Trade Result - Match Reference Screenshot */}
           {calculation && (
-            <div className="mt-6 text-center">
-              <div className="inline-flex items-center space-x-4 bg-dark-800 rounded-lg p-4 border border-dark-600">
-                <div className="text-center">
-                  <div className="text-3xl font-bold mb-1" data-testid="fairness-rating">
-                    <span className={
-                      calculation.fairnessRating === 'w' ? 'text-green-400' :
-                      calculation.fairnessRating === 'f' ? 'text-blue-400' : 'text-red-400'
-                    }>
-                      {calculation.fairnessRating.toUpperCase()}
-                    </span>
-                  </div>
-                  <div className="text-sm text-gray-400">
+            <div className="mt-8 space-y-6">
+              {/* Result Indicator */}
+              <div className="flex justify-center">
+                <div className={`inline-flex items-center space-x-3 px-6 py-3 rounded-xl border-2 ${
+                  calculation.fairnessRating === 'w' ? 'bg-green-900/30 border-green-500/50' :
+                  calculation.fairnessRating === 'f' ? 'bg-blue-900/30 border-blue-500/50' :
+                  'bg-red-900/30 border-red-500/50'
+                }`} data-testid="fairness-rating">
+                  <i className={`fas ${
+                    calculation.fairnessRating === 'w' ? 'fa-arrow-trend-up text-green-400' :
+                    calculation.fairnessRating === 'f' ? 'fa-balance-scale text-blue-400' :
+                    'fa-arrow-trend-down text-red-400'
+                  } text-xl`}></i>
+                  <span className={`text-2xl font-bold ${
+                    calculation.fairnessRating === 'w' ? 'text-green-400' :
+                    calculation.fairnessRating === 'f' ? 'text-blue-400' :
+                    'text-red-400'
+                  }`}>
                     {calculation.fairnessRating === 'w' ? 'Win' :
                      calculation.fairnessRating === 'f' ? 'Fair' : 'Loss'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Value Comparison */}
+              <div className="bg-dark-800/50 rounded-xl p-6 border border-dark-600">
+                <div className="grid grid-cols-3 gap-6 items-center mb-6">
+                  {/* Your Offer */}
+                  <div className="text-center">
+                    <div className="text-sm text-gray-400 uppercase mb-2">YOUR OFFER</div>
+                    <div className="text-3xl font-bold text-purple-400 mb-2" data-testid="your-total-display">
+                      {yourTotalValue.toLocaleString()}
+                    </div>
+                    <div className="text-sm text-gray-400 mb-1">Demand: {Math.round(yourAvgDemand)}/10</div>
+                    <div className="text-sm text-yellow-400">
+                      Price: {formatValue((yourItems.reduce((sum, item) => sum + (parseInt(item.robuxPrice || "0") || 0), 0) * 1000000).toString())}
+                    </div>
+                  </div>
+
+                  {/* VS */}
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-gray-400">vs</div>
+                  </div>
+
+                  {/* Their Offer */}
+                  <div className="text-center">
+                    <div className="text-sm text-gray-400 uppercase mb-2">THEIR OFFER</div>
+                    <div className="text-3xl font-bold text-teal-400 mb-2" data-testid="their-total-display">
+                      {theirTotalValue.toLocaleString()}
+                    </div>
+                    <div className="text-sm text-gray-400 mb-1">Demand: {Math.round(theirAvgDemand)}/10</div>
+                    <div className="text-sm text-yellow-400">
+                      Price: {formatValue((theirItems.reduce((sum, item) => sum + (parseInt(item.robuxPrice || "0") || 0), 0) * 1000000).toString())}
+                    </div>
                   </div>
                 </div>
-                <div className="text-center">
-                  <div className="text-sm text-gray-400 mb-1">Difference</div>
-                  <div className="font-mono font-bold" data-testid="value-difference">
-                    {calculation.valueDifference >= 0 ? '+' : ''}{formatValue(Math.abs(calculation.valueDifference).toString())}
+
+                {/* Progress Bar */}
+                <div className="relative h-8 bg-dark-700 rounded-full overflow-hidden">
+                  <div 
+                    className="absolute left-0 top-0 h-full bg-gradient-to-r from-purple-500 to-purple-400 flex items-center justify-start pl-4 text-white font-bold text-sm"
+                    style={{ width: `${(yourTotalValue / (yourTotalValue + theirTotalValue)) * 100}%` }}
+                  >
+                    {Math.round((yourTotalValue / (yourTotalValue + theirTotalValue)) * 100)}%
+                  </div>
+                  <div 
+                    className="absolute right-0 top-0 h-full bg-gradient-to-l from-teal-500 to-teal-400 flex items-center justify-end pr-4 text-white font-bold text-sm"
+                    style={{ width: `${(theirTotalValue / (yourTotalValue + theirTotalValue)) * 100}%` }}
+                  >
+                    {Math.round((theirTotalValue / (yourTotalValue + theirTotalValue)) * 100)}%
+                  </div>
+                </div>
+
+                {/* Difference */}
+                <div className="text-center mt-6">
+                  <div className="text-sm text-gray-400 uppercase mb-2">DIFFERENCE</div>
+                  <div className={`text-2xl font-bold ${
+                    calculation.valueDifference > 0 ? 'text-green-400' :
+                    calculation.valueDifference < 0 ? 'text-red-400' : 'text-gray-400'
+                  }`} data-testid="value-difference">
+                    {calculation.valueDifference >= 0 ? '' : '-'}{Math.abs(calculation.valueDifference).toLocaleString()}
                   </div>
                 </div>
               </div>
