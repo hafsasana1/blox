@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { HelmetProvider } from "react-helmet-async";
 import { Navigation } from "@/components/navigation";
+import { Footer } from "@/components/footer";
 import Home from "@/pages/home";
 import FruitsValues from "@/pages/fruits-values";
 import FruitsCategory from "@/pages/fruits-category";
@@ -15,17 +16,20 @@ import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
-    <div className="min-h-screen bg-dark-900">
+    <div className="min-h-screen bg-dark-900 flex flex-col">
       <Navigation />
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/fruits-values" component={FruitsValues} />
-        <Route path="/fruits-values/:category" component={FruitsCategory} />
-        <Route path="/fruit/:slug" component={IndividualFruit} />
-        <Route path="/blog" component={Blog} />
-        <Route path="/about" component={About} />
-        <Route component={NotFound} />
-      </Switch>
+      <div className="flex-grow">
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/fruits-values" component={FruitsValues} />
+          <Route path="/fruits-values/:category" component={FruitsCategory} />
+          <Route path="/fruit/:slug" component={IndividualFruit} />
+          <Route path="/blog" component={Blog} />
+          <Route path="/about" component={About} />
+          <Route component={NotFound} />
+        </Switch>
+      </div>
+      <Footer />
     </div>
   );
 }

@@ -10,12 +10,12 @@ export function Navigation() {
   const navigation = [
     { name: "Calculator", href: "/", current: location === "/" },
     { 
-      name: "Fruits Values", 
+      name: "Item Values", 
       href: "/fruits-values", 
       current: location.startsWith("/fruits-values") || location.startsWith("/fruit/"),
       hasDropdown: true,
       dropdownItems: [
-        { name: "All Fruits", href: "/fruits-values" },
+        { name: "All Items", href: "/fruits-values" },
         { name: "Legendary", href: "/fruits-values/legendary" },
         { name: "Mythical", href: "/fruits-values/mythical" },
         { name: "Rare", href: "/fruits-values/rare" },
