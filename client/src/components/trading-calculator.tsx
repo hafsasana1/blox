@@ -104,250 +104,194 @@ export default function TradingCalculator() {
         </div>
 
         <div className="p-6">
-          {/* Trade Comparison Interface */}
-          <div className="grid md:grid-cols-2 gap-8 mb-8">
-            {/* Your Offer */}
-            <div className="space-y-4">
-              <div className="bg-gaming-green/10 rounded-xl p-6 border border-gaming-green/20">
-                <h3 className="text-xl font-bold text-gaming-green mb-4 flex items-center">
-                  <i className="fas fa-user mr-2"></i>
-                  Your Offer
+          {/* Trade Comparison Interface - Similar to reference layout */}
+          <div className="grid lg:grid-cols-5 gap-6 mb-8">
+            {/* Your Offer - Left Side */}
+            <div className="lg:col-span-2">
+              <div className="bg-gaming-green/10 rounded-xl p-4 border border-gaming-green/20">
+                <h3 className="text-lg font-bold text-gaming-green mb-4 text-center">
+                  You
                 </h3>
                 
+                {/* Your Offer Summary - Top */}
+                <div className="bg-dark-700 rounded-lg p-4 mb-4 text-center">
+                  <div className="text-sm text-gray-400 mb-1">Value</div>
+                  <div className="text-2xl font-bold text-gaming-green" data-testid="your-total-value">
+                    {formatValue(yourTotalValue.toString())}
+                  </div>
+                  <div className="text-sm text-gray-400 mt-2">Demand: {yourAvgDemand.toFixed(1)}/10</div>
+                </div>
+
                 {/* Add Item Section */}
-                <div className="bg-dark-700 rounded-lg p-4 mb-4">
+                <div className="mb-4">
                   <SearchInput 
                     onItemSelect={addItemToYourOffer}
-                    placeholder="Search items for your offer..."
+                    placeholder="Add Item"
                     testId="search-your-offer"
                   />
-                  <div className="text-sm text-gray-400 mt-2">
-                    <i className="fas fa-lightbulb mr-1"></i>
-                    Type to search fruits, gamepasses, or limiteds
-                  </div>
                 </div>
 
                 {/* Selected Items Display */}
-                <div className="space-y-3">
+                <div className="space-y-2 max-h-64 overflow-y-auto">
                   {yourItems.map((item) => (
                     <div key={item.id} className="bg-dark-600 rounded-lg p-3 flex items-center justify-between"
                          data-testid={`your-item-${item.id}`}>
                       <div className="flex items-center space-x-3">
-                        <img src={item.imageUrl} alt={item.name} className="w-12 h-12 rounded-lg" />
-                        <div>
-                          <h4 className="font-semibold">{item.name}</h4>
-                          <p className="text-sm text-gray-400 capitalize">{item.rarity} • {item.type || item.category}</p>
+                        <img src={item.imageUrl} alt={item.name} className="w-10 h-10 rounded-lg" />
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-semibold text-sm truncate">{item.name}</h4>
+                          <p className="text-xs text-gray-400">{item.value}</p>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <p className="font-mono font-bold text-gaming-green">{item.value}</p>
-                        <button 
-                          className="text-red-400 hover:text-red-300 text-sm"
-                          onClick={() => removeItemFromYourOffer(item.id)}
-                          data-testid={`remove-your-item-${item.id}`}
-                        >
-                          <i className="fas fa-trash"></i>
-                        </button>
-                      </div>
+                      <button 
+                        className="text-red-400 hover:text-red-300 text-sm ml-2"
+                        onClick={() => removeItemFromYourOffer(item.id)}
+                        data-testid={`remove-your-item-${item.id}`}
+                      >
+                        <i className="fas fa-times"></i>
+                      </button>
                     </div>
                   ))}
 
                   {yourItems.length === 0 && (
                     <div className="text-center py-8 text-gray-500">
-                      <i className="fas fa-inbox text-4xl mb-3 opacity-50"></i>
-                      <p>No items added yet</p>
-                      <p className="text-sm">Search and add items to your offer</p>
+                      <p className="text-sm">No items added</p>
                     </div>
                   )}
-                </div>
-
-                {/* Your Offer Summary */}
-                <div className="mt-4 p-4 bg-dark-700 rounded-lg">
-                  <div className="flex justify-between items-center mb-2">
-                    <span className="text-gray-400">Total Value:</span>
-                    <span className="font-mono font-bold text-gaming-green text-lg" data-testid="your-total-value">
-                      {formatValue(yourTotalValue.toString())}
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-400">Average Demand:</span>
-                    <div className="flex items-center space-x-2">
-                      <DemandMeter demand={Math.round(yourAvgDemand)} />
-                      <span className="font-mono text-sm" data-testid="your-avg-demand">
-                        {yourAvgDemand.toFixed(1)}/10
-                      </span>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Their Offer */}
-            <div className="space-y-4">
-              <div className="bg-gaming-red/10 rounded-xl p-6 border border-gaming-red/20">
-                <h3 className="text-xl font-bold text-gaming-red mb-4 flex items-center">
-                  <i className="fas fa-users mr-2"></i>
-                  Their Offer
+            {/* VS/Comparison Section - Center */}
+            <div className="lg:col-span-1 flex flex-col items-center justify-center">
+              <div className="bg-dark-700 rounded-lg p-4 text-center w-full">
+                <div className="text-4xl font-bold mb-2">
+                  {calculation ? (
+                    <span className={
+                      calculation.fairnessRating === 'w' ? 'text-gaming-green' :
+                      calculation.fairnessRating === 'f' ? 'text-gaming-blue' : 'text-gaming-red'
+                    }>
+                      {calculation.fairnessRating.toUpperCase()}
+                    </span>
+                  ) : (
+                    <span className="text-gray-400">-</span>
+                  )}
+                </div>
+                <div className="text-xs text-gray-400 mb-4">
+                  {calculation ? (
+                    calculation.fairnessRating === 'w' ? 'Win' :
+                    calculation.fairnessRating === 'f' ? 'Fair' : 'Loss'
+                  ) : 'Neutral'}
+                </div>
+                
+                {/* Calculate Button */}
+                <Button 
+                  onClick={calculateTrade}
+                  disabled={calculateTradeMutation.isPending}
+                  data-testid="calculate-trade"
+                  className="w-full mb-2"
+                  size="sm"
+                >
+                  {calculateTradeMutation.isPending ? 'Calculating...' : 'Calculate'}
+                </Button>
+                
+                {/* Reset Button */}
+                <Button 
+                  variant="outline"
+                  size="sm"
+                  onClick={resetCalculator}
+                  data-testid="reset-calculator"
+                  className="w-full"
+                >
+                  Reset
+                </Button>
+              </div>
+            </div>
+
+            {/* Their Offer - Right Side */}
+            <div className="lg:col-span-2">
+
+              <div className="bg-gaming-red/10 rounded-xl p-4 border border-gaming-red/20">
+                <h3 className="text-lg font-bold text-gaming-red mb-4 text-center">
+                  Them
                 </h3>
                 
+                {/* Their Offer Summary - Top */}
+                <div className="bg-dark-700 rounded-lg p-4 mb-4 text-center">
+                  <div className="text-sm text-gray-400 mb-1">Value</div>
+                  <div className="text-2xl font-bold text-gaming-red" data-testid="their-total-value">
+                    {formatValue(theirTotalValue.toString())}
+                  </div>
+                  <div className="text-sm text-gray-400 mt-2">Demand: {theirAvgDemand.toFixed(1)}/10</div>
+                </div>
+
                 {/* Add Item Section */}
-                <div className="bg-dark-700 rounded-lg p-4 mb-4">
+                <div className="mb-4">
                   <SearchInput 
                     onItemSelect={addItemToTheirOffer}
-                    placeholder="Search items for their offer..."
+                    placeholder="Add Item"
                     testId="search-their-offer"
                   />
                 </div>
 
                 {/* Selected Items Display */}
-                <div className="space-y-3">
+                <div className="space-y-2 max-h-64 overflow-y-auto">
                   {theirItems.map((item) => (
                     <div key={item.id} className="bg-dark-600 rounded-lg p-3 flex items-center justify-between"
                          data-testid={`their-item-${item.id}`}>
                       <div className="flex items-center space-x-3">
-                        <img src={item.imageUrl} alt={item.name} className="w-12 h-12 rounded-lg" />
-                        <div>
-                          <h4 className="font-semibold">{item.name}</h4>
-                          <p className="text-sm text-gray-400 capitalize">{item.rarity} • {item.type || item.category}</p>
+                        <img src={item.imageUrl} alt={item.name} className="w-10 h-10 rounded-lg" />
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-semibold text-sm truncate">{item.name}</h4>
+                          <p className="text-xs text-gray-400">{item.value}</p>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <p className="font-mono font-bold text-gaming-red">{item.value}</p>
-                        <button 
-                          className="text-red-400 hover:text-red-300 text-sm"
-                          onClick={() => removeItemFromTheirOffer(item.id)}
-                          data-testid={`remove-their-item-${item.id}`}
-                        >
-                          <i className="fas fa-trash"></i>
-                        </button>
-                      </div>
+                      <button 
+                        className="text-red-400 hover:text-red-300 text-sm ml-2"
+                        onClick={() => removeItemFromTheirOffer(item.id)}
+                        data-testid={`remove-their-item-${item.id}`}
+                      >
+                        <i className="fas fa-times"></i>
+                      </button>
                     </div>
                   ))}
 
                   {theirItems.length === 0 && (
                     <div className="text-center py-8 text-gray-500">
-                      <i className="fas fa-inbox text-4xl mb-3 opacity-50"></i>
-                      <p>No items added yet</p>
-                      <p className="text-sm">Search and add items to their offer</p>
+                      <p className="text-sm">No items added</p>
                     </div>
                   )}
                 </div>
-
-                {/* Their Offer Summary */}
-                <div className="mt-4 p-4 bg-dark-700 rounded-lg">
-                  <div className="flex justify-between items-center mb-2">
-                    <span className="text-gray-400">Total Value:</span>
-                    <span className="font-mono font-bold text-gaming-red text-lg" data-testid="their-total-value">
-                      {formatValue(theirTotalValue.toString())}
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-400">Average Demand:</span>
-                    <div className="flex items-center space-x-2">
-                      <DemandMeter demand={Math.round(theirAvgDemand)} />
-                      <span className="font-mono text-sm" data-testid="their-avg-demand">
-                        {theirAvgDemand.toFixed(1)}/10
-                      </span>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
 
-          {/* Trade Analysis */}
-          <div className="bg-gradient-to-r from-gaming-purple/10 to-gaming-blue/10 rounded-xl p-6 border border-gaming-purple/20">
-            <h3 className="text-xl font-bold text-center mb-6 flex items-center justify-center">
-              <i className="fas fa-chart-line mr-2 text-gaming-blue"></i>
-              Trade Analysis
-            </h3>
-
-            {/* Comparison Results */}
-            <div className="grid md:grid-cols-3 gap-6">
-              {/* Value Difference */}
-              <div className="text-center">
-                <div className="bg-dark-700 rounded-lg p-4">
-                  <h4 className="text-sm text-gray-400 mb-2">Value Difference</h4>
-                  <div className="text-2xl font-mono font-bold text-gaming-green" data-testid="value-difference">
-                    {calculation ? 
-                      `${calculation.valueDifference >= 0 ? '+' : ''}${formatValue(Math.abs(calculation.valueDifference).toString())}` :
-                      `${yourTotalValue - theirTotalValue >= 0 ? '+' : ''}${formatValue(Math.abs(yourTotalValue - theirTotalValue).toString())}`
-                    }
+          {/* Additional Trade Info - Bottom Section */}
+          {(yourItems.length > 0 || theirItems.length > 0) && (
+            <div className="bg-dark-700 rounded-xl p-4 mt-6">
+              <div className="grid md:grid-cols-3 gap-4 text-center">
+                <div>
+                  <div className="text-sm text-gray-400 mb-1">Your Offer</div>
+                  <div className="text-lg font-mono font-bold text-gaming-green">
+                    {formatValue(yourTotalValue.toString())}
                   </div>
-                  <p className="text-xs text-gray-500 mt-1">
-                    {(yourTotalValue - theirTotalValue) > 0 ? "You're giving more" : 
-                     (yourTotalValue - theirTotalValue) < 0 ? "You're getting more" : "Equal values"}
-                  </p>
+                  <div className="text-xs text-gray-500">Demand: {yourAvgDemand.toFixed(1)}/10</div>
                 </div>
-              </div>
-
-              {/* Fairness Rating */}
-              <div className="text-center">
-                <div className="bg-dark-700 rounded-lg p-4">
-                  <h4 className="text-sm text-gray-400 mb-2">Trade Fairness</h4>
-                  <div className="text-2xl font-bold" data-testid="fairness-rating">
-                    {calculation ? (
-                      <span className={
-                        calculation.fairnessRating === 'w' ? 'text-gaming-green' :
-                        calculation.fairnessRating === 'f' ? 'text-gaming-blue' : 'text-gaming-red'
-                      }>
-                        {calculation.fairnessRating.toUpperCase()}
-                      </span>
-                    ) : (
-                      <span className="text-gray-400">-</span>
-                    )}
-                  </div>
-                  <p className="text-xs text-gray-500 mt-1">
-                    {calculation ? (
-                      calculation.fairnessRating === 'w' ? 'Win for you' :
-                      calculation.fairnessRating === 'f' ? 'Fair trade' : 'Loss for you'
-                    ) : 'Calculate to see'}
-                  </p>
+                
+                <div className="flex items-center justify-center">
+                  <div className="text-2xl font-bold">VS</div>
                 </div>
-              </div>
-
-              {/* Recommendation */}
-              <div className="text-center">
-                <div className="bg-dark-700 rounded-lg p-4">
-                  <h4 className="text-sm text-gray-400 mb-2">Recommendation</h4>
-                  <div className="text-2xl font-bold" data-testid="recommendation">
-                    {calculation ? (
-                      calculation.recommendation === 'accept' ? 
-                        <i className="fas fa-check-circle text-gaming-green"></i> :
-                      calculation.recommendation === 'consider' ?
-                        <i className="fas fa-question-circle text-gaming-orange"></i> :
-                        <i className="fas fa-times-circle text-gaming-red"></i>
-                    ) : (
-                      <i className="fas fa-minus-circle text-gray-400"></i>
-                    )}
+                
+                <div>
+                  <div className="text-sm text-gray-400 mb-1">Their Offer</div>
+                  <div className="text-lg font-mono font-bold text-gaming-red">
+                    {formatValue(theirTotalValue.toString())}
                   </div>
-                  <p className="text-xs text-gray-500 mt-1 capitalize">
-                    {calculation ? calculation.recommendation : 'Calculate first'}
-                  </p>
+                  <div className="text-xs text-gray-500">Demand: {theirAvgDemand.toFixed(1)}/10</div>
                 </div>
               </div>
             </div>
-
-            {/* Action Buttons */}
-            <div className="flex justify-center space-x-4 mt-6">
-              <Button 
-                variant="destructive"
-                onClick={resetCalculator}
-                data-testid="reset-calculator"
-              >
-                <i className="fas fa-redo mr-2"></i>
-                Reset Calculator
-              </Button>
-              <Button 
-                onClick={calculateTrade}
-                disabled={calculateTradeMutation.isPending}
-                data-testid="calculate-trade"
-              >
-                <i className="fas fa-calculator mr-2"></i>
-                {calculateTradeMutation.isPending ? 'Calculating...' : 'Calculate Trade'}
-              </Button>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

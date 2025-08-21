@@ -16,7 +16,12 @@ export default function SearchInput({ onItemSelect, placeholder = "Search items.
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const { data: searchResults = [] } = useQuery<Item[]>({
-    queryKey: ['/api/search', { q: query }],
+    queryKey: ['/api/search', query],
+    queryFn: async () => {
+      const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+      if (!response.ok) throw new Error('Failed to search items');
+      return response.json();
+    },
     enabled: query.length > 2,
     staleTime: 300000 // 5 minutes
   });

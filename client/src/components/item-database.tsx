@@ -15,6 +15,19 @@ export default function ItemDatabase() {
 
   const { data: items = [], isLoading } = useQuery<Item[]>({
     queryKey: ['/api/items', filters],
+    queryFn: async () => {
+      const searchParams = new URLSearchParams();
+      if (filters.search) searchParams.set('search', filters.search);
+      if (filters.category) searchParams.set('category', filters.category);
+      if (filters.rarity) searchParams.set('rarity', filters.rarity);
+      if (filters.valueRange) searchParams.set('valueRange', filters.valueRange);
+      if (filters.trend) searchParams.set('trend', filters.trend);
+      if (filters.sortBy) searchParams.set('sortBy', filters.sortBy);
+      
+      const response = await fetch(`/api/items?${searchParams}`);
+      if (!response.ok) throw new Error('Failed to fetch items');
+      return response.json();
+    },
     enabled: true
   });
 
