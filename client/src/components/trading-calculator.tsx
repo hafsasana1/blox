@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import SearchInput from "@/components/ui/search-input";
 import DemandMeter from "@/components/ui/demand-meter";
 import { useToast } from "@/hooks/use-toast";
 import type { Item } from "@shared/schema";
@@ -18,11 +17,105 @@ interface TradeCalculation {
   recommendation: 'accept' | 'consider' | 'decline';
 }
 
+// Item Selection Component
+function ItemSelector({ onItemSelect, onClose, title }: { 
+  onItemSelect: (item: Item) => void; 
+  onClose: () => void;
+  title: string;
+}) {
+  const { data: allItems = [], isLoading } = useQuery<Item[]>({
+    queryKey: ['/api/items'],
+    queryFn: async () => {
+      const response = await fetch('/api/items');
+      if (!response.ok) throw new Error('Failed to fetch items');
+      return response.json();
+    }
+  });
+
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+
+  const filteredItems = selectedCategory === 'all' 
+    ? allItems 
+    : allItems.filter(item => item.category === selectedCategory);
+
+  if (isLoading) {
+    return (
+      <div className="p-4 text-center text-gray-400">
+        <i className="fas fa-spinner fa-spin"></i> Loading items...
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-80 bg-dark-800 border border-dark-600 rounded-lg p-4">
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="text-lg font-bold text-white">{title}</h3>
+        <button 
+          onClick={onClose}
+          className="text-gray-400 hover:text-white transition-colors"
+        >
+          <i className="fas fa-times"></i>
+        </button>
+      </div>
+      
+      {/* Category Filter */}
+      <div className="flex space-x-2 mb-4">
+        {['all', 'fruits', 'gamepasses', 'limiteds'].map(category => (
+          <button
+            key={category}
+            onClick={() => setSelectedCategory(category)}
+            className={`px-3 py-1 rounded text-sm transition-colors ${
+              selectedCategory === category 
+                ? 'bg-purple-600 text-white' 
+                : 'bg-dark-700 text-gray-400 hover:text-white'
+            }`}
+          >
+            {category === 'all' ? 'All' : category.charAt(0).toUpperCase() + category.slice(1)}
+          </button>
+        ))}
+      </div>
+
+      {/* Items Grid */}
+      <div className="max-h-96 overflow-y-auto">
+        <div className="grid grid-cols-3 gap-2">
+          {filteredItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => onItemSelect(item)}
+              className="aspect-square bg-dark-700 border border-dark-600 rounded-lg p-2 flex flex-col items-center justify-center hover:border-purple-500 transition-colors group"
+              data-testid={`select-item-${item.slug}`}
+            >
+              <img 
+                src={item.imageUrl} 
+                alt={item.name} 
+                className="w-12 h-12 object-contain rounded-md mb-1" 
+              />
+              <span className="text-xs text-white text-center truncate w-full group-hover:text-purple-300">
+                {item.name}
+              </span>
+              <span className="text-xs text-gray-400 font-mono">
+                {item.value}
+              </span>
+            </button>
+          ))}
+        </div>
+        
+        {filteredItems.length === 0 && (
+          <div className="text-center py-8 text-gray-500">
+            <i className="fas fa-inbox text-2xl mb-2"></i>
+            <p>No items found</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function TradingCalculator() {
   const [yourItems, setYourItems] = useState<Item[]>([]);
   const [theirItems, setTheirItems] = useState<Item[]>([]);
-  const [showYourSearch, setShowYourSearch] = useState(false);
-  const [showTheirSearch, setShowTheirSearch] = useState(false);
+  const [showYourItemSelector, setShowYourItemSelector] = useState(false);
+  const [showTheirItemSelector, setShowTheirItemSelector] = useState(false);
   const { toast } = useToast();
 
   const calculateTradeMutation = useMutation({
@@ -40,14 +133,34 @@ export default function TradingCalculator() {
   const addItemToYourOffer = (item: Item) => {
     if (!yourItems.find(i => i.id === item.id)) {
       setYourItems([...yourItems, item]);
-      setShowYourSearch(false); // Close search after adding
+      setShowYourItemSelector(false); // Close selector after adding
+      toast({
+        title: "Item added",
+        description: `${item.name} added to your offer`,
+      });
+    } else {
+      toast({
+        title: "Item already added",
+        description: `${item.name} is already in your offer`,
+        variant: "destructive"
+      });
     }
   };
 
   const addItemToTheirOffer = (item: Item) => {
     if (!theirItems.find(i => i.id === item.id)) {
       setTheirItems([...theirItems, item]);
-      setShowTheirSearch(false); // Close search after adding
+      setShowTheirItemSelector(false); // Close selector after adding
+      toast({
+        title: "Item added",
+        description: `${item.name} added to their offer`,
+      });
+    } else {
+      toast({
+        title: "Item already added",
+        description: `${item.name} is already in their offer`,
+        variant: "destructive"
+      });
     }
   };
 
@@ -62,8 +175,8 @@ export default function TradingCalculator() {
   const resetCalculator = () => {
     setYourItems([]);
     setTheirItems([]);
-    setShowYourSearch(false);
-    setShowTheirSearch(false);
+    setShowYourItemSelector(false);
+    setShowTheirItemSelector(false);
   };
 
   const calculateTrade = () => {
@@ -159,28 +272,19 @@ export default function TradingCalculator() {
                 {/* Add Item Slot */}
                 <div className="relative">
                   <button
-                    onClick={() => setShowYourSearch(!showYourSearch)}
+                    onClick={() => setShowYourItemSelector(!showYourItemSelector)}
                     className="aspect-square bg-dark-700 border-2 border-dashed border-purple-500/50 rounded-lg flex flex-col items-center justify-center hover:border-purple-400/70 transition-colors cursor-pointer w-full"
                     data-testid="add-item-your-side"
                   >
                     <i className="fas fa-plus text-purple-400 text-xl mb-1"></i>
                     <span className="text-xs text-purple-400">Add Item</span>
                   </button>
-                  {showYourSearch && (
-                    <div className="absolute top-full left-0 w-64 mt-2 z-50 bg-dark-800 border border-dark-600 rounded-lg p-3">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm text-gray-400">Add to Your Side</span>
-                        <button 
-                          onClick={() => setShowYourSearch(false)}
-                          className="text-gray-400 hover:text-white"
-                        >
-                          <i className="fas fa-times"></i>
-                        </button>
-                      </div>
-                      <SearchInput 
+                  {showYourItemSelector && (
+                    <div className="absolute top-full left-0 mt-2 z-50">
+                      <ItemSelector
                         onItemSelect={addItemToYourOffer}
-                        placeholder="Search items..."
-                        testId="search-your-offer"
+                        onClose={() => setShowYourItemSelector(false)}
+                        title="Add to Your Side"
                       />
                     </div>
                   )}
@@ -256,28 +360,19 @@ export default function TradingCalculator() {
                 {/* Add Item Slot */}
                 <div className="relative">
                   <button
-                    onClick={() => setShowTheirSearch(!showTheirSearch)}
+                    onClick={() => setShowTheirItemSelector(!showTheirItemSelector)}
                     className="aspect-square bg-dark-700 border-2 border-dashed border-teal-500/50 rounded-lg flex flex-col items-center justify-center hover:border-teal-400/70 transition-colors cursor-pointer w-full"
                     data-testid="add-item-their-side"
                   >
                     <i className="fas fa-plus text-teal-400 text-xl mb-1"></i>
                     <span className="text-xs text-teal-400">Add Item</span>
                   </button>
-                  {showTheirSearch && (
-                    <div className="absolute top-full right-0 w-64 mt-2 z-50 bg-dark-800 border border-dark-600 rounded-lg p-3">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm text-gray-400">Add to Their Side</span>
-                        <button 
-                          onClick={() => setShowTheirSearch(false)}
-                          className="text-gray-400 hover:text-white"
-                        >
-                          <i className="fas fa-times"></i>
-                        </button>
-                      </div>
-                      <SearchInput 
+                  {showTheirItemSelector && (
+                    <div className="absolute top-full right-0 mt-2 z-50">
+                      <ItemSelector
                         onItemSelect={addItemToTheirOffer}
-                        placeholder="Search items..."
-                        testId="search-their-offer"
+                        onClose={() => setShowTheirItemSelector(false)}
+                        title="Add to Their Side"
                       />
                     </div>
                   )}
